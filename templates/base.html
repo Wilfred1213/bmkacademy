@@ -158,6 +158,7 @@
                     {% endif %}
 
 
+                                        
                     <!-- =========================================================
                         ACADEMICS
                     ========================================================= -->
@@ -166,178 +167,179 @@
 
                     <li class="nav-item dropdown">
 
-                        <a
-                            class="nav-link dropdown-toggle"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                        >
+                        <a class="nav-link dropdown-toggle"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        data-bs-auto-close="outside"
+                        aria-expanded="false">
+
                             <i class="bi bi-mortarboard me-1"></i>
                             Academics
+
                         </a>
 
-                        <ul class="dropdown-menu shadow-sm border-0">
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 academics-dropdown">
 
                             <!-- STUDENTS -->
                             <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'students:student_list' %}"
-                                >
+                                <a class="dropdown-item"
+                                href="{% url 'students:student_list' %}">
                                     <i class="bi bi-people me-2"></i>
                                     Students
                                 </a>
                             </li>
 
-                            <!-- ADMIN-ONLY TEACHER MANAGEMENT -->
+                            <li><hr class="dropdown-divider"></li>
+
+                            <!-- TEACHER MANAGEMENT: ADMIN ONLY -->
                             {% if request.user.role == "admin" %}
 
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:teacher_list' %}"
-                                    >
+                            <li>
+                                <details class="academic-submenu">
+
+                                    <summary>
                                         <i class="bi bi-person-badge me-2"></i>
-                                        Teachers
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-
-                                <li>
-                                    <h6 class="dropdown-header">
                                         Teacher Management
-                                    </h6>
-                                </li>
+                                        <i class="bi bi-chevron-right submenu-arrow"></i>
+                                    </summary>
 
-                                {% comment %} <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:create_teacher' %}"
-                                    >
-                                        <i class="bi bi-person-plus me-2"></i>
-                                        Add Teacher
-                                    </a>
-                                </li> {% endcomment %}
+                                    <ul class="academic-submenu-content">
 
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:teaching_assignment_list' %}"
-                                    >
-                                        <i class="bi bi-journal-text me-2"></i>
-                                        Teaching Assignments
-                                    </a>
-                                </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'teachers:teacher_list' %}">
+                                                <i class="bi bi-people me-2"></i>
+                                                Teachers
+                                            </a>
+                                        </li>
 
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:assign_subject_teacher' %}"
-                                    >
-                                        <i class="bi bi-person-check me-2"></i>
-                                        Assign Subject Teacher
-                                    </a>
-                                </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'teachers:teaching_assignment_list' %}">
+                                                <i class="bi bi-journal-text me-2"></i>
+                                                Teaching Assignments
+                                            </a>
+                                        </li>
 
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:class_teacher_assignment_list' %}"
-                                    >
-                                        <i class="bi bi-person-workspace me-2"></i>
-                                        Class Teachers
-                                    </a>
-                                </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'teachers:assign_subject_teacher' %}">
+                                                <i class="bi bi-person-check me-2"></i>
+                                                Assign Subject Teacher
+                                            </a>
+                                        </li>
 
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'teachers:assign_class_teacher' %}"
-                                    >
-                                        <i class="bi bi-person-plus-fill me-2"></i>
-                                        Assign Class Teacher
-                                    </a>
-                                </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'teachers:class_teacher_assignment_list' %}">
+                                                <i class="bi bi-person-workspace me-2"></i>
+                                                Class Teachers
+                                            </a>
+                                        </li>
 
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'teachers:assign_class_teacher' %}">
+                                                <i class="bi bi-person-plus-fill me-2"></i>
+                                                Assign Class Teacher
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
 
                             {% endif %}
 
                             <!-- ATTENDANCE -->
                             <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'attendance:attendance_dashboard' %}"
-                                >
-                                    <i class="bi bi-bar-chart me-2"></i>
-                                    Attendance Dashboard
-                                </a>
+                                <details class="academic-submenu">
+
+                                    <summary>
+                                        <i class="bi bi-calendar-check me-2"></i>
+                                        Attendance
+                                        <i class="bi bi-chevron-right submenu-arrow"></i>
+                                    </summary>
+
+                                    <ul class="academic-submenu-content">
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'attendance:attendance_dashboard' %}">
+                                                <i class="bi bi-bar-chart me-2"></i>
+                                                Attendance Dashboard
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'attendance:mark_attendance' %}">
+                                                <i class="bi bi-calendar-plus me-2"></i>
+                                                Mark Attendance
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
                             </li>
 
+                            <li><hr class="dropdown-divider"></li>
+
+                            <!-- RESULTS AND REPORTS -->
                             <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'attendance:mark_attendance' %}"
-                                >
-                                    <i class="bi bi-calendar-check me-2"></i>
-                                    Mark Attendance
-                                </a>
+                                <details class="academic-submenu">
+
+                                    <summary>
+                                        <i class="bi bi-clipboard-data me-2"></i>
+                                        Results &amp; Reports
+                                        <i class="bi bi-chevron-right submenu-arrow"></i>
+                                    </summary>
+
+                                    <ul class="academic-submenu-content">
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'results:enter_results' %}">
+                                                <i class="bi bi-bar-chart me-2"></i>
+                                                Results
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'results:enter_behaviour_ratings' %}">
+                                                <i class="bi bi-clipboard2-check me-2"></i>
+                                                Behaviour &amp; Psychomotor
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'results:enter_report_remarks' %}">
+                                                <i class="bi bi-chat-square-text me-2"></i>
+                                                Report Remarks
+                                            </a>
+                                        </li>
+
+                                        {% if request.user.role == "admin" %}
+                                        <li>
+                                            <a class="dropdown-item"
+                                            href="{% url 'reports:report_dashboard' %}">
+                                                <i class="bi bi-file-earmark-bar-graph me-2"></i>
+                                                Reports Dashboard
+                                            </a>
+                                        </li>
+                                        {% endif %}
+
+                                    </ul>
+
+                                </details>
                             </li>
-
-                            <!-- RESULTS -->
-                            <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'results:enter_results' %}"
-                                >
-                                    <i class="bi bi-bar-chart me-2"></i>
-                                    Results
-                                </a>
-                            </li>
-                            
-                            <!-- BEHAVIOUR AND PSYCHOMOTOR -->
-
-                            <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'results:enter_behaviour_ratings' %}"
-                                >
-                                    <i class="bi bi-clipboard2-check me-2"></i>
-                                    Behaviour &amp; Psychomotor
-                                </a>
-                            </li>
-
-                            <!-- REPORT REMARKS -->
-
-                            <li>
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'results:enter_report_remarks' %}"
-                                >
-                                    <i class="bi bi-chat-square-text me-2"></i>
-                                    Report Remarks
-                                </a>
-                            </li>
-
-
-                            <!-- ADMIN-ONLY REPORTS -->
-                            {% if request.user.role == "admin" %}
-                                <li>
-                                    <a
-                                        class="dropdown-item"
-                                        href="{% url 'reports:report_dashboard' %}"
-                                    >
-                                        <i class="bi bi-file-earmark-bar-graph me-2"></i>
-                                        Reports
-                                    </a>
-                                </li>
-                            {% endif %}
 
                         </ul>
 
